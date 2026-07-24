@@ -5,6 +5,10 @@
 # Verengungen ("Zürcher", "Zentralschweizer") duerfen bewusst getrimmt werden,
 # weil die App schweizweit gilt (Outlet-Name + Link bleiben, also korrekt
 # zugeordnet). Neuer Beitrag = hier eine Zeile ergaenzen, fertig.
+- outlet: "zentralplus"
+  date: 2026-07-24
+  url: "https://www.zentralplus.ch/wohnen-bauen/luzerner-entwickelt-app-damit-schweizer-weniger-miete-zahlen-2883916/"
+  title: "Luzerner entwickelt App, damit Schweizer weniger Miete zahlen"
 - outlet: "Tsüri.ch"
   date: 2026-06-16
   url: "https://tsri.ch/a/wegen-referenzzins-neue-app-soll-bei-mietsenkungen-helfen"
