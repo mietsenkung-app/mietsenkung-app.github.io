@@ -26,7 +26,7 @@ permalink: /privacy-it.html
 Responsabile del trattamento dei dati in questa app: persona responsabile indicata nell'[impressum](impressum.html).
 
 Contatto: kontakt@mietsenkung-app.ch
-Indirizzo postale su richiesta via e-mail.
+Indirizzo postale: Jardin d'Alpina, Rigistrasse 15, 6353 Weggis, Svizzera
 
 La presente informativa si fonda sulla legge federale svizzera riveduta sulla protezione dei dati (nLPD, in vigore dal 01.09.2023). Per gli utenti domiciliati nello SEE, si applicano in aggiunta le pertinenti disposizioni del Regolamento generale UE sulla protezione dei dati (GDPR).
 
@@ -181,4 +181,4 @@ Possiamo adeguare la presente informativa privacy se le funzionalità dell'app, 
 
 Per tutte le richieste sulla privacy: kontakt@mietsenkung-app.ch (persona responsabile, vedi [impressum](impressum.html)).
 
-Indirizzo postale su richiesta. Risposta di norma entro 48 ore.
+Indirizzo postale: Rigistrasse 15, 6353 Weggis. Risposta di norma entro 48 ore.

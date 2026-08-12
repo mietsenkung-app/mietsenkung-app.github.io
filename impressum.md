@@ -10,15 +10,16 @@ permalink: /impressum.html
 
 ## Verantwortliche Person
 
-**Manuel Weingartner**
+**Jardin d'Alpina**
+Rigistrasse 15
+6353 Weggis
+Schweiz
 Privatperson nach Schweizer Recht.
 Kein Handelsregister-Eintrag.
 
 ## Kontakt
 
 E-Mail: [kontakt@mietsenkung-app.ch](mailto:kontakt@mietsenkung-app.ch)
-
-Postadresse auf Anfrage per E-Mail.
 
 ## Zweck dieser Seite
 

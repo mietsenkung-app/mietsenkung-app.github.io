@@ -26,7 +26,7 @@ permalink: /privacy-de.html
 Verantwortlich für die Datenbearbeitung in dieser App ist die im [Impressum](impressum.html) genannte Person.
 
 Kontakt: kontakt@mietsenkung-app.ch
-Postadresse auf Anfrage per E-Mail.
+Postadresse: Jardin d'Alpina, Rigistrasse 15, 6353 Weggis, Schweiz
 
 Diese Datenschutzerklärung richtet sich nach dem revidierten Schweizer Datenschutzgesetz (nDSG, in Kraft seit 01.09.2023). Für Nutzer\*innen mit Wohnsitz im EWR gelten ergänzend die einschlägigen Bestimmungen der EU-Datenschutz-Grundverordnung (DSGVO).
 
@@ -183,4 +183,4 @@ Wir dürfen diese Datenschutzerklärung anpassen, wenn sich Funktionen der App, 
 
 Für alle Datenschutzanfragen: kontakt@mietsenkung-app.ch (verantwortliche Person siehe [Impressum](impressum.html)).
 
-Postadresse auf Anfrage. Antwort in der Regel innerhalb 48 Stunden.
+Postadresse: Rigistrasse 15, 6353 Weggis. Antwort in der Regel innerhalb 48 Stunden.
