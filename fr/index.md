@@ -203,7 +203,6 @@ permalink: /fr/
       </a>
       {% endfor %}
     </div>
-    <p class="media__soon" data-reveal>D'autres sujets suivront bientôt.</p>
   </div>
 </section>
 
