@@ -15,7 +15,7 @@ permalink: /privacy-en.html
 
 # Privacy Policy RentReducer
 
-- **Date:** 2026-06-16
+- **Date:** 2026-12-01
 - **Effective from:** Launch of the app on the Apple App Store / Google Play Store
 - **Applies to:** the app RentReducer, also listed in the app stores as Mietsenkung (German), Baisse-loyer (French) and Ribassoaffitto (Italian), for iOS + Android (Bundle ID `com.mietsenkung.mietsenkung`)
 
@@ -108,7 +108,7 @@ We work with a small number of carefully selected data processors. Each is liste
 - **Retention:** 90-day rotation.
 - **Provider privacy policy:** [https://sentry.io/privacy/](https://sentry.io/privacy/)
 
-### 4.4 Pingen (Pingen AG, Industriestrasse 27, 8304 Wallisellen, Switzerland)
+### 4.4 Pingen (Pingen GmbH, Badenerstrasse 47, 8004 Zürich, Switzerland)
 
 - **Purpose:** physical printing and delivery of letters you send from the app.
 - **What is transferred:** sender name and address, recipient name and address, full letter content as PDF including embedded signature, channel (standard letter or registered), an idempotency UUID.

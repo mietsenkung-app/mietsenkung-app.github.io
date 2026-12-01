@@ -15,7 +15,7 @@ permalink: /privacy-de.html
 
 # Datenschutzerklärung Mietsenkung
 
-- **Stand:** 2026-06-16
+- **Stand:** 2026-12-01
 - **In Kraft ab:** Launch der App im Apple App Store / Google Play Store
 - **Gilt für:** die App Mietsenkung, in den App-Stores auch gelistet als RentReducer (Englisch), Baisse-loyer (Französisch) und Ribassoaffitto (Italienisch), für iOS + Android (Bundle ID `com.mietsenkung.mietsenkung`)
 
@@ -108,7 +108,7 @@ Wir arbeiten mit wenigen, sorgfältig ausgewählten Auftragsverarbeitern zusamme
 - **Aufbewahrung:** 90 Tage rotierend.
 - **Datenschutz des Anbieters:** [https://sentry.io/privacy/](https://sentry.io/privacy/)
 
-### 4.4 Pingen (Pingen AG, Industriestrasse 27, 8304 Wallisellen, Schweiz)
+### 4.4 Pingen (Pingen GmbH, Badenerstrasse 47, 8004 Zürich, Schweiz)
 
 - **Zweck:** physischer Druck und Zustellung von Briefen, die du aus der App verschickst.
 - **Was übertragen wird:** Absender-Name und -Adresse, Empfänger-Name und -Adresse, vollständiger Brief-Inhalt als PDF inklusive eingebetteter Signatur, Kanal (Standardbrief oder Einschreiben), eine Idempotency-UUID.

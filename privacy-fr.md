@@ -15,7 +15,7 @@ permalink: /privacy-fr.html
 
 # Politique de confidentialité. Baisse-loyer
 
-- **État:** 2026-06-16
+- **État:** 2026-12-01
 - **En vigueur depuis:** lancement de l'application sur l'Apple App Store / Google Play Store
 - **S'applique à:** l'application Baisse-loyer, également listée dans les app stores sous les noms Mietsenkung (allemand), RentReducer (anglais) et Ribassoaffitto (italien), pour iOS + Android (Bundle ID `com.mietsenkung.mietsenkung`)
 
@@ -108,7 +108,7 @@ Nous travaillons avec un nombre restreint de sous-traitants soigneusement sélec
 - **Conservation:** 90 jours par rotation.
 - **Politique du fournisseur:** [https://sentry.io/privacy/](https://sentry.io/privacy/)
 
-### 4.4 Pingen (Pingen AG, Industriestrasse 27, 8304 Wallisellen, Suisse)
+### 4.4 Pingen (Pingen GmbH, Badenerstrasse 47, 8004 Zürich, Suisse)
 
 - **But:** impression et acheminement physiques des lettres que tu envoies depuis l'application.
 - **Ce qui est transmis:** nom et adresse de l'expéditeur·rice, nom et adresse du·de la destinataire, contenu complet de la lettre en PDF y compris la signature intégrée, canal (lettre standard ou recommandé), un UUID d'idempotence.

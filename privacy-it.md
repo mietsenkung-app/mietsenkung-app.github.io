@@ -15,7 +15,7 @@ permalink: /privacy-it.html
 
 # Informativa sulla privacy. Ribassoaffitto
 
-- **Aggiornamento:** 2026-06-16
+- **Aggiornamento:** 2026-12-01
 - **In vigore dal:** lancio dell'app sull'Apple App Store / Google Play Store
 - **Si applica a:** l'app Ribassoaffitto, elencata negli app store anche come Mietsenkung (tedesco), RentReducer (inglese) e Baisse-loyer (francese), per iOS + Android (Bundle ID `com.mietsenkung.mietsenkung`)
 
@@ -108,7 +108,7 @@ Lavoriamo con un numero ridotto di responsabili del trattamento accuratamente se
 - **Conservazione:** 90 giorni a rotazione.
 - **Privacy del fornitore:** [https://sentry.io/privacy/](https://sentry.io/privacy/)
 
-### 4.4 Pingen (Pingen AG, Industriestrasse 27, 8304 Wallisellen, Svizzera)
+### 4.4 Pingen (Pingen GmbH, Badenerstrasse 47, 8004 Zürich, Svizzera)
 
 - **Scopo:** stampa e recapito fisico delle lettere che invii dall'app.
 - **Cosa viene trasmesso:** nome e indirizzo del/della mittente, nome e indirizzo del/della destinatario/a, contenuto completo della lettera in PDF inclusa la firma incorporata, canale (lettera standard o raccomandata), un UUID di idempotenza.
