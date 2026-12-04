@@ -49,6 +49,15 @@ permalink: /rechner.html
 <label class="rechner__choice"><input type="checkbox" id="rechner-datum-unbekannt" name="datum-unbekannt"> Weiss nicht genau</label>
 <p class="rechner__hint" id="rechner-datum-hint">Steht im Mietvertrag oder in der letzten Anpassungs-Mitteilung. Falls du nie eine Anpassung erhalten hast: nimm dein Einzugsdatum.</p>
 </div>
+<fieldset class="rechner__field" id="rechner-zeitraum" hidden>
+<legend class="rechner__label">Kein Problem. Wann bist du ungefähr eingezogen?</legend>
+<label class="rechner__choice"><input type="radio" name="zeitraum" value="0-1"> Vor weniger als 1 Jahr</label>
+<label class="rechner__choice"><input type="radio" name="zeitraum" value="1-3"> Vor 1-3 Jahren</label>
+<label class="rechner__choice"><input type="radio" name="zeitraum" value="3-5"> Vor 3-5 Jahren</label>
+<label class="rechner__choice"><input type="radio" name="zeitraum" value="5-10"> Vor 5-10 Jahren</label>
+<label class="rechner__choice"><input type="radio" name="zeitraum" value="10-20"> Vor mehr als 10 Jahren</label>
+<p class="rechner__hint" id="rechner-zeitraum-hinweis" hidden>Wir schätzen konservativ. Du bekommst mindestens diesen Betrag.</p>
+</fieldset>
 <button class="rechner__button" type="submit">Anspruch berechnen</button>
 </form>
 <div class="rechner__result" id="rechner-ergebnis" aria-live="polite" hidden>
@@ -56,7 +65,9 @@ permalink: /rechner.html
 <p class="rechner__title">Senkungsanspruch</p>
 <p class="rechner__amount">CHF <span id="rechner-monat"></span> pro Monat</p>
 <p class="rechner__amount rechner__amount--year">CHF <span id="rechner-jahr"></span> pro Jahr</p>
-<p class="rechner__small">Referenzzinssatz bei deiner letzten Mietanpassung: <span id="rechner-satz-alt"></span>. Heute: <span id="rechner-satz-neu"></span>.</p>
+<p class="rechner__small" data-rechner-schaetzung="nein">Referenzzinssatz bei deiner letzten Mietanpassung: <span id="rechner-satz-alt"></span>. Heute: <span id="rechner-satz-neu"></span>.</p>
+<p class="rechner__small" data-rechner-schaetzung="ja" hidden>Damaliger Zinssatz: <span id="rechner-satz-alt-s"></span>. Aktueller Zinssatz: <span id="rechner-satz-neu-s"></span>.</p>
+<p class="rechner__small" data-rechner-schaetzung="ja" hidden>Diese Berechnung ist eine konservative Schätzung. Der genaue Betrag kann höher sein.</p>
 </div>
 <div data-rechner-block="no-unchanged" hidden>
 <p class="rechner__title">Aktuell kein Anspruch auf Senkung</p>
@@ -73,17 +84,17 @@ permalink: /rechner.html
 <div data-rechner-block="app-contract-type" hidden>
 <p>Bei Indexmiete oder Staffelmiete (steht so im Vertrag) gibt es keinen Senkungsanspruch wegen Referenzzins. Wie du das erkennst, erklärt dir die App.</p>
 </div>
-<div data-rechner-block="app-date-unknown" hidden>
-<p>Ohne genaues Datum rechnet dieser Rechner nicht. Die App schätzt deinen Anspruch auch mit einer ungefähren Angabe.</p>
-</div>
-<div data-rechner-block="app-date-too-old" hidden>
-<p>Für eine Mietzinsanpassung vor dem 15.9.2008 rechnet dieser Rechner nicht. In der App kannst du deinen Anspruch schätzen lassen.</p>
-</div>
 <div data-rechner-block="app-stale-data" hidden>
 <p>Dieser Rechner ist gerade nicht auf dem neusten Stand der Referenzdaten. Die App rechnet mit den aktuellen Werten.</p>
 </div>
 <div data-rechner-block="invalid-rent" hidden>
 <p>Bitte gib deine Nettomiete in ganzen Franken ein (1 bis 99'999).</p>
+</div>
+<div data-rechner-block="invalid-bucket" hidden>
+<p>Bitte wähle einen Zeitraum.</p>
+</div>
+<div data-rechner-block="invalid-date-too-old" hidden>
+<p>Für ein Datum vor dem 15.9.2008 wähle «Weiss nicht genau».</p>
 </div>
 <div data-rechner-block="invalid-date" hidden>
 <p>Bitte wähle ein Datum, das nicht in der Zukunft liegt.</p>

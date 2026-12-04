@@ -5,7 +5,9 @@
 //   lib/core/utils/reduction_calculator.dart   -> calculate()
 //   lib/core/constants/reference_rates.dart    -> rateAt()
 //   lib/core/services/reference_data_snapshot.dart -> likAt()
-//   lib/providers/wizard_provider.dart         -> evaluate() (Modus "genaues Datum")
+//   lib/providers/wizard_provider.dart         -> evaluate() (genaues Datum und
+//                                                 Schaetzung "Weiss nicht genau")
+//   reduction_calculator.dart                  -> findHighestRateInWindow(), estimateForRange()
 //   lib/widgets/dashboard/status_card_state.dart::parityFloorChf -> parityFloorChf()
 //
 // Geld in Rappen (Integer), Saetze in Basispunkten (125 = 1.25 %).
@@ -183,6 +185,83 @@
     };
   }
 
+  // ---- Schaetzung ohne genaues Datum (reduction_calculator.dart) ---------
+
+  // Die fuenf Zeitfenster des App-Wizards (date_input_screen.dart), in Jahren.
+  var BUCKETS = [
+    { min: 0, max: 1 },
+    { min: 1, max: 3 },
+    { min: 3, max: 5 },
+    { min: 5, max: 10 },
+    { min: 10, max: 20 },
+  ];
+
+  // Dart findHighestRateInWindow: hoechster Satz, der im Fenster
+  // [heute - maxYearsAgo, heute - minYearsAgo] galt. Fensterraender sind lokale
+  // Mitternacht (Dart DateTime(y, m, d), Ueberlauf wie 29.02. -> 01.03. inklusive).
+  // Gibt es keinen hoeheren Satz als den heutigen, bleibt rate = currentRate
+  // und date = jetzt.
+  function findHighestRateInWindow(history, minYearsAgo, maxYearsAgo, rateNow, now) {
+    var windowStart = new Date(now.getFullYear() - maxYearsAgo, now.getMonth(), now.getDate());
+    var windowEnd = new Date(now.getFullYear() - minYearsAgo, now.getMonth(), now.getDate());
+    var sorted = sortedByValidFrom(history);
+    var highestRate = rateNow;
+    var highestDate = now;
+    for (var i = 0; i < sorted.length; i++) {
+      var validFrom = parseIsoDate(sorted[i].validFrom);
+      if (validFrom.getTime() > windowStart.getTime() && validFrom.getTime() < windowEnd.getTime()) {
+        if (sorted[i].rate > highestRate) {
+          highestRate = sorted[i].rate;
+          highestDate = validFrom;
+        }
+      }
+    }
+    var rateAtStart = rateAt(history, windowStart);
+    if (rateAtStart > highestRate) {
+      highestRate = rateAtStart;
+      highestDate = windowStart;
+    }
+    return { date: highestDate, rate: highestRate };
+  }
+
+  // Dart estimateForRange: rechnet mit dem hoechsten Satz des Fensters und dem
+  // Datum, ab dem er galt (bzw. dem Fensteranfang). Parameter: history, netRent
+  // (Rappen), minYearsAgo, maxYearsAgo, currentRate, now, likAtAdjustment, likCurrent.
+  function estimateForRange(p) {
+    var highest = findHighestRateInWindow(p.history, p.minYearsAgo, p.maxYearsAgo, p.currentRate, p.now);
+    var result;
+    if (highest.rate <= p.currentRate) {
+      result = {
+        hasEntitlement: false,
+        steps: 0,
+        grossReductionPercent: 0,
+        grossReductionRappen: 0,
+        netReductionRappen: 0,
+        newNetRentRappen: p.netRent,
+        monthlySavingsRappen: 0,
+        yearlySavingsRappen: 0,
+        rateAtAdjustment: highest.rate,
+        currentRate: p.currentRate,
+        teuerungPercent: 0,
+        teuerungRappen: 0,
+        costIncreasePercent: 0,
+        costIncreaseRappen: 0,
+      };
+    } else {
+      result = calculate({
+        netRent: p.netRent,
+        rateAtAdjustment: highest.rate,
+        currentRate: p.currentRate,
+        adjustmentDate: highest.date,
+        calculationDate: p.now,
+        likAtAdjustment: p.likAtAdjustment,
+        likCurrent: p.likCurrent,
+      });
+    }
+    result.isEstimation = true;
+    return result;
+  }
+
   // Anzeige in ganzen Franken wie Dashboard und Brief:
   // floor(alter Mietzins / 100) - floor(neuer Mietzins / 100).
   function parityFloorChf(newNetRentRappen, reductionRappen) {
@@ -207,7 +286,8 @@
   }
 
   // input: { rentChf: Text oder Zahl, adjustmentIso: 'YYYY-MM-DD',
-  //          contractType: 'normal' | 'index', dateUnknown: bool }
+  //          contractType: 'normal' | 'index', dateUnknown: bool,
+  //          bucket: { min, max } (nur bei dateUnknown, eines der BUCKETS) }
   // Rueckgabe: { status: 'result' | 'app' | 'invalid', reason, result, display }
   function evaluate(input, data, now) {
     now = now || new Date();
@@ -218,17 +298,45 @@
     var francs = parseRentChf(input.rentChf);
     if (francs === null) return { status: 'invalid', reason: 'rent' };
 
-    if (input.dateUnknown) return { status: 'app', reason: 'date-unknown' };
+    var history = data.referenceRates.history;
+    var series = data.lik.series;
+    var result;
+
+    if (input.dateUnknown) {
+      // Wie wizardResultProvider: LIK zum selben Datum, an dem die Schaetzung
+      // den hoechsten Satz verankert.
+      var bucket = null;
+      for (var b = 0; b < BUCKETS.length; b++) {
+        if (input.bucket && BUCKETS[b].min === input.bucket.min && BUCKETS[b].max === input.bucket.max) {
+          bucket = BUCKETS[b];
+        }
+      }
+      if (!bucket) return { status: 'invalid', reason: 'bucket' };
+      var rateNow = currentRate(history);
+      var highest = findHighestRateInWindow(history, bucket.min, bucket.max, rateNow, now);
+      result = estimateForRange({
+        history: history,
+        netRent: francs * 100,
+        minYearsAgo: bucket.min,
+        maxYearsAgo: bucket.max,
+        currentRate: rateNow,
+        now: now,
+        likAtAdjustment: likAt(series, highest.date),
+        likCurrent: currentLik(series),
+      });
+      return withDisplay(result);
+    }
+
     var adjustmentDate = parseIsoDate(input.adjustmentIso);
     if (!adjustmentDate) return { status: 'invalid', reason: 'date' };
     if (adjustmentDate.getTime() > now.getTime()) return { status: 'invalid', reason: 'date-future' };
     if (adjustmentDate.getTime() < parseIsoDate(MIN_ADJUSTMENT_ISO).getTime()) {
-      return { status: 'app', reason: 'date-too-old' };
+      // Der App-Wizard nimmt kein genaues Datum vor dem 15.09.2008 an, aeltere
+      // Faelle laufen dort ueber "Weiss nicht genau" (Vor mehr als 10 Jahren).
+      return { status: 'invalid', reason: 'date-too-old' };
     }
 
-    var history = data.referenceRates.history;
-    var series = data.lik.series;
-    var result = calculate({
+    result = calculate({
       netRent: francs * 100,
       rateAtAdjustment: rateAt(history, adjustmentDate),
       currentRate: currentRate(history),
@@ -237,6 +345,11 @@
       likAtAdjustment: likAt(series, adjustmentDate),
       likCurrent: currentLik(series),
     });
+    result.isEstimation = false;
+    return withDisplay(result);
+  }
+
+  function withDisplay(result) {
     var monthlyChf = result.hasEntitlement
       ? parityFloorChf(result.newNetRentRappen, result.monthlySavingsRappen)
       : 0;
@@ -287,9 +400,23 @@
       if (el) el.textContent = text;
     }
 
-    unknownInput.addEventListener('change', function () {
+    var bucketBox = doc.getElementById('rechner-zeitraum');
+    var bucketNote = doc.getElementById('rechner-zeitraum-hinweis');
+    var estimateNotes = out.querySelectorAll('[data-rechner-schaetzung]');
+    function selectedBucket() {
+      var el = form.querySelector('input[name="zeitraum"]:checked');
+      if (!el) return null;
+      var parts = el.value.split('-');
+      return { min: Number(parts[0]), max: Number(parts[1]) };
+    }
+    function syncUnknown() {
       dateInput.disabled = unknownInput.checked;
-    });
+      bucketBox.hidden = !unknownInput.checked;
+      bucketNote.hidden = !unknownInput.checked || !selectedBucket();
+    }
+    unknownInput.addEventListener('change', syncUnknown);
+    bucketBox.addEventListener('change', syncUnknown);
+    syncUnknown();
 
     form.addEventListener('submit', function (event) {
       event.preventDefault();
@@ -299,10 +426,14 @@
         adjustmentIso: dateInput.value,
         contractType: typeInput ? typeInput.value : 'normal',
         dateUnknown: unknownInput.checked,
+        bucket: selectedBucket(),
       }, data, new Date());
 
       if (res.status === 'invalid') {
-        show(res.reason === 'rent' ? 'invalid-rent' : 'invalid-date');
+        show(res.reason === 'rent' ? 'invalid-rent'
+          : res.reason === 'bucket' ? 'invalid-bucket'
+          : res.reason === 'date-too-old' ? 'invalid-date-too-old'
+          : 'invalid-date');
         return;
       }
       if (res.status === 'app') {
@@ -310,11 +441,16 @@
         return;
       }
       var r = res.result;
+      for (var n = 0; n < estimateNotes.length; n++) {
+        estimateNotes[n].hidden = (estimateNotes[n].getAttribute('data-rechner-schaetzung') === 'ja') !== r.isEstimation;
+      }
       if (r.hasEntitlement) {
         setText('rechner-monat', formatChf(res.display.monthlyChf));
         setText('rechner-jahr', formatChf(res.display.yearlyChf));
         setText('rechner-satz-alt', formatRate(r.rateAtAdjustment));
         setText('rechner-satz-neu', formatRate(r.currentRate));
+        setText('rechner-satz-alt-s', formatRate(r.rateAtAdjustment));
+        setText('rechner-satz-neu-s', formatRate(r.currentRate));
         show('yes');
       } else if (r.currentRate > r.rateAtAdjustment) {
         show('no-increased');
@@ -349,6 +485,9 @@
     likAt: likAt,
     currentLik: currentLik,
     calculate: calculate,
+    BUCKETS: BUCKETS,
+    findHighestRateInWindow: findHighestRateInWindow,
+    estimateForRange: estimateForRange,
     parityFloorChf: parityFloorChf,
     parseRentChf: parseRentChf,
     isStale: isStale,

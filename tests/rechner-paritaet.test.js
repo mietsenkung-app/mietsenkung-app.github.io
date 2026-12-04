@@ -12,6 +12,10 @@
 //         reference_rates.dart, lik_index.dart), erzeugt am 04.12.2026.
 //         Verglichen wird bitgenau (auch die Prozentwerte als double).
 // Teil C: Verhalten der Seite: wann sie rechnet, wann sie auf die App verweist.
+// Teil E: Schaetzmodus "Weiss nicht genau". 3605 Faelle aus
+//         tests/rechner-schaetzung.fixtures.json, Sollwerte aus dem echten
+//         Dart-Code (findHighestRateInWindow, estimateForRange), bitgenau.
+//         Generator: tests/dartgen/fixtures-erzeugen.sh
 // Teil D: assets/rechner-daten.js ist synchron mit firebase/functions/data.
 //
 // Die App rechnet mit lokaler Zeit (DateTime.now().difference(...).inDays), das
@@ -423,13 +427,16 @@ test('C1 Index- oder Staffelmiete: kein Ergebnis, Verweis auf die App', () => {
   assert.deepEqual(res, { status: 'app', reason: 'contract-type' });
 });
 
-test('C2 Datum unbekannt: kein Ergebnis, Verweis auf die App (dort Schaetzung)', () => {
-  const res = R.evaluate({ ...base, adjustmentIso: '', dateUnknown: true }, fixtures.data, NOW);
-  assert.deepEqual(res, { status: 'app', reason: 'date-unknown' });
+test('C2 Datum unbekannt ohne Zeitraum: kein Ergebnis (in der App ist "Weiter" dann gesperrt)', () => {
+  const unknown = { ...base, adjustmentIso: '', dateUnknown: true };
+  assert.deepEqual(R.evaluate(unknown, fixtures.data, NOW), { status: 'invalid', reason: 'bucket' });
+  // Nur die fuenf Zeitfenster der App sind zulaessig.
+  assert.deepEqual(R.evaluate({ ...unknown, bucket: { min: 2, max: 4 } }, fixtures.data, NOW), { status: 'invalid', reason: 'bucket' });
+  assert.deepEqual(R.BUCKETS, [{ min: 0, max: 1 }, { min: 1, max: 3 }, { min: 3, max: 5 }, { min: 5, max: 10 }, { min: 10, max: 20 }]);
 });
 
-test('C3 Datum vor dem 15.09.2008 (Untergrenze des App-Wizards): Verweis auf die App', () => {
-  assert.equal(R.evaluate({ ...base, adjustmentIso: '2008-09-14' }, fixtures.data, NOW).reason, 'date-too-old');
+test('C3 Datum vor dem 15.09.2008 (Untergrenze des App-Wizards): kein Ergebnis, Hinweis auf "Weiss nicht genau"', () => {
+  assert.deepEqual(R.evaluate({ ...base, adjustmentIso: '2008-09-14' }, fixtures.data, NOW), { status: 'invalid', reason: 'date-too-old' });
   assert.equal(R.evaluate({ ...base, adjustmentIso: '2008-09-15' }, fixtures.data, NOW).status, 'result');
 });
 
@@ -464,6 +471,135 @@ test('C7 ohne Anspruch zeigt die Seite CHF 0', () => {
   const res = R.evaluate({ ...base, adjustmentIso: '2025-10-01' }, fixtures.data, NOW);
   assert.equal(res.result.hasEntitlement, false);
   assert.deepEqual(res.display, { monthlyChf: 0, yearlyChf: 0 });
+});
+
+// ---------------------------------------------------------------------------
+// Teil E: Schaetzmodus "Weiss nicht genau"
+// ---------------------------------------------------------------------------
+
+const est = JSON.parse(
+  fs.readFileSync(path.join(__dirname, 'rechner-schaetzung.fixtures.json'), 'utf8'),
+);
+// Reihenfolge wie est.outColumns.
+const estOut = (r, display) => [
+  r.hasEntitlement ? 1 : 0, r.isEstimation ? 1 : 0, r.steps, r.grossReductionPercent,
+  r.grossReductionRappen, r.netReductionRappen, r.newNetRentRappen, r.teuerungPercent,
+  r.teuerungRappen, r.costIncreasePercent, r.costIncreaseRappen, r.rateAtAdjustment,
+  r.currentRate, display, display * 12,
+];
+const isoT = (d) => {
+  const p = (n) => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}:00`;
+};
+
+test('E0 Datenstand der Schaetz-Fixtures ist der eingefrorene Datenstand der uebrigen Fixtures', () => {
+  assert.deepEqual(est.history, HISTORY);
+  assert.equal(est.likLast.value, R.currentLik(fixtures.data.lik.series));
+});
+
+// Quelle: lib/providers/wizard_provider.dart, wizardResultProvider, Zweig yearsAgoBucket.
+test(`E1 ${est.wizard.length} Schaetzfaelle (Miete, Zeitfenster, Zeitpunkt) ueber evaluate() wie in der App`, () => {
+  // Datenstand frisch stempeln, damit auch Zeitpunkte weit nach dataAsOf rechnen.
+  let withClaim = 0;
+  for (const row of est.wizard) {
+    const [netRent, min, max, nowIso, highestDate, highestRate, likA, ...expected] = row;
+    const now = parseLocal(nowIso);
+    const data = withFreshStamp(fixtures.data, nowIso.slice(0, 10));
+    const highest = R.findHighestRateInWindow(HISTORY, min, max, R.currentRate(HISTORY), now);
+    assert.equal(isoT(highest.date), highestDate, `Ankerdatum ${row}`);
+    assert.equal(highest.rate, highestRate, `Ankersatz ${row}`);
+    assert.equal(R.likAt(fixtures.data.lik.series, highest.date), likA, `LIK ${row}`);
+    const res = R.evaluate(
+      { rentChf: String(netRent / 100), contractType: 'normal', dateUnknown: true, bucket: { min, max } },
+      data, now,
+    );
+    assert.equal(res.status, 'result', String(row));
+    assert.deepEqual(estOut(res.result, res.display.monthlyChf), expected, String(row));
+    assert.equal(res.display.yearlyChf, res.display.monthlyChf * 12);
+    if (res.result.hasEntitlement) withClaim++;
+  }
+  assert.ok(withClaim > 500, `nur ${withClaim} Faelle mit Anspruch`);
+});
+
+// Quelle: lib/core/utils/reduction_calculator.dart, findHighestRateInWindow und estimateForRange.
+test(`E2 ${est.raw.length} freie Schaetzfaelle (beliebige Fenster, heutiger Satz, mit und ohne LIK)`, () => {
+  for (const row of est.raw) {
+    const [netRent, min, max, cur, nowIso, likA, likC, highestDate, highestRate, ...expected] = row;
+    const now = parseLocal(nowIso);
+    const highest = R.findHighestRateInWindow(HISTORY, min, max, cur, now);
+    assert.equal(isoT(highest.date), highestDate, `Ankerdatum ${row}`);
+    assert.equal(highest.rate, highestRate, `Ankersatz ${row}`);
+    const r = R.estimateForRange({
+      history: HISTORY, netRent, minYearsAgo: min, maxYearsAgo: max, currentRate: cur, now,
+      likAtAdjustment: likA, likCurrent: likC,
+    });
+    const display = r.hasEntitlement ? R.parityFloorChf(r.newNetRentRappen, r.monthlySavingsRappen) : 0;
+    assert.deepEqual(estOut(r, display), expected, String(row));
+  }
+});
+
+// Quelle: test/unit/utils/reduction_calculator_test.dart
+//         'estimates conservatively for unknown date range (1-3 years)',
+//         'estimateForRange 0-1 year window ...', '... 3-5 year window ...',
+//         '... >5 year window ...' (alle ohne LIK, heute = 16.04.2026).
+const estDart = (min, max) => R.estimateForRange({
+  history: HISTORY, netRent: 185000, minYearsAgo: min, maxYearsAgo: max, currentRate: 125, now: dt(2026, 4, 16),
+});
+test('E5 Dart-Test: Schaetzung 1-3 Jahre hat Anspruch und ist als Schaetzung markiert', () => {
+  const r = estDart(1, 3);
+  assert.equal(r.hasEntitlement, true);
+  assert.equal(r.isEstimation, true);
+});
+test('E6 Dart-Test: Fenster 0-1 Jahr am 16.04.2026 findet 1.50 %', () => {
+  const r = estDart(0, 1);
+  assert.equal(r.hasEntitlement, true);
+  assert.equal(r.isEstimation, true);
+  assert.equal(r.rateAtAdjustment, 150);
+});
+test('E7 Dart-Test: Fenster 2-5 Jahre findet mindestens 1.50 %', () => {
+  const r = estDart(2, 5);
+  assert.equal(r.hasEntitlement, true);
+  assert.equal(r.isEstimation, true);
+  assert.ok(r.rateAtAdjustment >= 150);
+});
+test('E8 Dart-Test: Fenster 5-15 Jahre findet einen hoeheren Satz', () => {
+  const r = estDart(5, 15);
+  assert.equal(r.hasEntitlement, true);
+  assert.equal(r.isEstimation, true);
+  assert.ok(r.rateAtAdjustment > 125);
+});
+// Quelle: selbe Datei, Gruppe 'ReductionCalculator.findHighestRateInWindow'.
+test('E9 Dart-Test: Satz am Fensteranfang gewinnt (5-15 Jahre ab 24.04.2026)', () => {
+  const h = R.findHighestRateInWindow(HISTORY, 5, 15, 125, dt(2026, 4, 24));
+  assert.equal(h.rate, 275);
+  assert.equal(h.date.getTime(), dt(2011, 4, 24).getTime());
+});
+test('E10 Dart-Test: Eintrag im Fenster gewinnt (1-3 Jahre ab 24.04.2026)', () => {
+  const h = R.findHighestRateInWindow(HISTORY, 1, 3, 125, dt(2026, 4, 24));
+  assert.equal(h.rate, 175);
+  assert.equal(h.date.getTime(), dt(2023, 12, 2).getTime());
+});
+test('E11 Dart-Test: ohne hoeheren Satz bleibt der heutige Satz', () => {
+  assert.equal(R.findHighestRateInWindow(HISTORY, 0, 0, 125, dt(2026, 4, 24)).rate, 125);
+});
+
+test('E3 heutige Werte der fuenf Zeitfenster bei CHF 1850 (04.12.2026)', () => {
+  const run = (min, max) => R.evaluate(
+    { rentChf: '1850', contractType: 'normal', dateUnknown: true, bucket: { min, max } }, fixtures.data, NOW);
+  const rows = R.BUCKETS.map((b) => {
+    const res = run(b.min, b.max);
+    return [res.result.isEstimation, res.result.rateAtAdjustment, res.result.hasEntitlement, res.display.monthlyChf];
+  });
+  const expected = est.wizard
+    .filter((r) => r[0] === 185000 && r[3] === '2026-12-04T10:30:00')
+    .map((r) => [r[8] === 1, r[18], r[7] === 1, r[20]]);
+  assert.equal(expected.length, 5);
+  assert.deepEqual(rows, expected);
+});
+
+test('E4 genaues Datum ist nie als Schaetzung markiert', () => {
+  assert.equal(R.evaluate(base, fixtures.data, NOW).result.isEstimation, false);
+  assert.equal(R.evaluate({ ...base, adjustmentIso: '2025-10-01' }, fixtures.data, NOW).result.isEstimation, false);
 });
 
 // ---------------------------------------------------------------------------

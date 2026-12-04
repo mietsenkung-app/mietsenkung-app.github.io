@@ -1,0 +1,4 @@
+lib/
+.dart_tool/
+pubspec.lock
+out-*.json
