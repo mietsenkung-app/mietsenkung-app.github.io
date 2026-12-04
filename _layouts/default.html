@@ -32,7 +32,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="referrer" content="no-referrer-when-downgrade">
-  <meta name="robots" content="index,follow">
+  {% if page.noindex %}<meta name="robots" content="noindex">{% else %}<meta name="robots" content="index,follow">{% endif %}
   <meta name="theme-color" content="#059669" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#020617" media="(prefers-color-scheme: dark)">
 

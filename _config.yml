@@ -15,6 +15,7 @@ exclude:
   - vendor
   - Gemfile
   - Gemfile.lock
+  - tests
 # Die Google-Verifikationsdatei muss ausgeliefert werden, gehoert aber nicht
 # in die sitemap.xml (jekyll-sitemap nimmt sonst jede statische HTML-Datei auf).
 defaults:
