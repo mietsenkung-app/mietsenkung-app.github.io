@@ -43,6 +43,7 @@
   {% assign og_desc = page.description | default: site.description %}
   {% assign og_image = '/assets/og-image.png' | absolute_url %}
   <meta property="og:type" content="website">
+  <meta property="og:url" content="{{ page.url | absolute_url }}">
   <meta property="og:title" content="{{ og_title }}">
   <meta property="og:description" content="{{ og_desc }}">
   <meta property="og:locale" content="{{ page.lang | default: 'de_CH' | replace: '-', '_' }}">
@@ -57,22 +58,51 @@
 
   <link rel="canonical" href="{{ page.url | absolute_url }}">
 
+  {%- comment -%} iOS Smart App Banner (Safari). App-ID = App Store ID. {%- endcomment -%}
+  <meta name="apple-itunes-app" content="app-id=6765495437">
+
+  {%- comment -%}
+    Webfonts laden ohne das Rendern zu blockieren: preload + media-Swap,
+    font-display kommt ueber display=swap in der URL. Ohne JS greift <noscript>.
+  {%- endcomment -%}
+  {%- assign fonts_url = 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap' -%}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="preload" as="style" href="{{ fonts_url }}">
+  <link rel="stylesheet" href="{{ fonts_url }}" media="print" onload="this.media='all'">
+  <noscript><link rel="stylesheet" href="{{ fonts_url }}"></noscript>
   <link rel="stylesheet" href="{{ '/assets/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
 
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/app_icon.svg' | relative_url }}">
   <link rel="apple-touch-icon" href="{{ '/assets/app_icon.svg' | relative_url }}">
 
-  {%- comment -%} hreflang alternates for SEO {%- endcomment -%}
-  {% for entry in site.data.i18n.urls %}<link rel="alternate" hreflang="{{ entry[0] }}" href="{{ entry[1] | relative_url }}">{% endfor %}
-  <link rel="alternate" hreflang="x-default" href="{{ '/' | relative_url }}">
+  {%- comment -%}
+    hreflang: absolute URLs, und nur auf Seiten, die es wirklich in allen vier
+    Sprachen gibt. Landing-Pages verweisen aufeinander, Unterseiten mit dem
+    Muster <name>-{de,fr,it,en}.html auf ihre eigenen Sprachfassungen.
+    Einsprachige Seiten (Impressum) bekommen keine Alternates.
+  {%- endcomment -%}
+  {%- assign hreflang_langs = 'de,fr,it,en' | split: ',' -%}
+  {%- assign hreflang_base = '' -%}
+  {%- assign url_tail = page.url | slice: -8, 8 -%}
+  {%- for l in hreflang_langs -%}
+    {%- assign suffix = '-' | append: l | append: '.html' -%}
+    {%- if url_tail == suffix -%}
+      {%- assign hreflang_base = page.url | replace: suffix, '' -%}
+    {%- endif -%}
+  {%- endfor %}
+  {% if is_landing -%}
+  {% for entry in site.data.i18n.urls %}<link rel="alternate" hreflang="{{ entry[0] }}" href="{{ entry[1] | absolute_url }}">
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ '/' | absolute_url }}">
+  {%- elsif hreflang_base != '' -%}
+  {% for l in hreflang_langs %}<link rel="alternate" hreflang="{{ l }}" href="{{ hreflang_base | append: '-' | append: l | append: '.html' | absolute_url }}">
+  {% endfor %}<link rel="alternate" hreflang="x-default" href="{{ hreflang_base | append: '-de.html' | absolute_url }}">
+  {%- endif %}
 
   {%- comment -%}
-    JSON-LD Structured Data fuer SEO. Nur auf Landing-Pages (jede Sprache hat eine).
-    SoftwareApplication + Organization + FAQPage werden in Google Rich-Results
-    erkannt und koennen Featured-Snippets ausloesen.
+    JSON-LD Structured Data fuer SEO. Nur auf Landing-Pages (jede Sprache hat eine):
+    SoftwareApplication (mit Store-Links) + Organization + HowTo. Bewusst ohne
+    aggregateRating/review. FAQPage steht direkt in den faq-*.md.
   {%- endcomment -%}
   {% if is_landing %}
   <script type="application/ld+json">
@@ -85,9 +115,18 @@
         "dateModified": "{{ site.time | date: '%Y-%m-%d' }}",
         "operatingSystem": "iOS, Android",
         "applicationCategory": "FinanceApplication",
-        "description": "{{ og_desc }}",
+        "description": {{ og_desc | jsonify }},
+        "inLanguage": "{{ page.lang | default: 'de-CH' }}",
         "image": "{{ og_image }}",
-        "url": "{{ '/' | absolute_url }}",
+        "url": "{{ page.url | absolute_url }}",
+        "downloadUrl": [
+          "https://apps.apple.com/app/id6765495437",
+          "https://play.google.com/store/apps/details?id=com.mietsenkung.mietsenkung"
+        ],
+        "sameAs": [
+          "https://apps.apple.com/app/id6765495437",
+          "https://play.google.com/store/apps/details?id=com.mietsenkung.mietsenkung"
+        ],
         "author": {
           "@type": "Organization",
           "name": "Mietsenkung",
