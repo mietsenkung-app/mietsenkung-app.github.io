@@ -56,7 +56,7 @@ permalink: /rechner.html
 <label class="rechner__choice"><input type="radio" name="zeitraum" value="3-5"> Vor 3-5 Jahren</label>
 <label class="rechner__choice"><input type="radio" name="zeitraum" value="5-10"> Vor 5-10 Jahren</label>
 <label class="rechner__choice"><input type="radio" name="zeitraum" value="10-20"> Vor mehr als 10 Jahren</label>
-<p class="rechner__hint" id="rechner-zeitraum-hinweis" hidden>Wir schätzen konservativ. Du bekommst mindestens diesen Betrag.</p>
+<p class="rechner__hint" id="rechner-zeitraum-hinweis" hidden>Schätzung mit dem höchsten Referenzzinssatz in diesem Zeitraum. Mit dem genauen Datum kann der Betrag tiefer sein.</p>
 </fieldset>
 <button class="rechner__button" type="submit">Anspruch berechnen</button>
 </form>
@@ -67,7 +67,7 @@ permalink: /rechner.html
 <p class="rechner__amount rechner__amount--year">CHF <span id="rechner-jahr"></span> pro Jahr</p>
 <p class="rechner__small" data-rechner-schaetzung="nein">Referenzzinssatz bei deiner letzten Mietanpassung: <span id="rechner-satz-alt"></span>. Heute: <span id="rechner-satz-neu"></span>.</p>
 <p class="rechner__small" data-rechner-schaetzung="ja" hidden>Damaliger Zinssatz: <span id="rechner-satz-alt-s"></span>. Aktueller Zinssatz: <span id="rechner-satz-neu-s"></span>.</p>
-<p class="rechner__small" data-rechner-schaetzung="ja" hidden>Diese Berechnung ist eine konservative Schätzung. Der genaue Betrag kann höher sein.</p>
+<p class="rechner__small" data-rechner-schaetzung="ja" hidden>Schätzung mit dem höchsten Referenzzinssatz in diesem Zeitraum. Mit dem genauen Datum kann der Betrag tiefer sein.</p>
 </div>
 <div data-rechner-block="no-unchanged" hidden>
 <p class="rechner__title">Aktuell kein Anspruch auf Senkung</p>
