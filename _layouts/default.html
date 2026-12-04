@@ -230,6 +230,9 @@
           <li><a href="{{ anchor_prefix }}#how">{{ t.nav.how }}</a></li>
           <li><a href="{{ anchor_prefix }}#price">{{ t.nav.price }}</a></li>
           <li><a href="{{ anchor_prefix }}#faq">{{ t.nav.faq }}</a></li>
+          {%- unless lang_short == 'fr' or lang_short == 'it' or lang_short == 'en' %}
+          <li><a href="{{ '/rechner.html' | relative_url }}">Rechner</a></li>
+          {%- endunless %}
         </ul>
       </div>
       <div>

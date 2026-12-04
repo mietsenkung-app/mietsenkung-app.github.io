@@ -4,8 +4,6 @@ title: Mietzinssenkung berechnen
 description: Rechne aus, ob dir nach Schweizer Mietrecht eine Mietzinssenkung zusteht. Keine Rechtsberatung.
 lang: de-CH
 permalink: /rechner.html
-sitemap: false
-noindex: true
 ---
 
 <style>
