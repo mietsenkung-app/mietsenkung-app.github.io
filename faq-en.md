@@ -324,7 +324,7 @@ Here you find answers to all topics around the app: claim calculation, sending t
       "name": "Can my landlord terminate my lease because I submitted a rent reduction request?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, you are legally protected. A termination as a reaction to your rent reduction request is voidable under Art. 271a para. 1 lit. a of the Swiss Code of Obligations (CO) (so-called \"retaliatory termination\"). The burden of proof lies with the landlord: they must demonstrate that the termination is NOT motivated by your reduction request. In practice, landlords rarely succeed. The conciliation authority then declares such a termination invalid.  Additional protection: For three years from the conclusion of a conciliation or court proceeding, your landlord cannot ordinarily terminate the lease (Art. 271a para. 1 lit. e CO). A termination \"at an inopportune time\" (during or shortly after an ongoing proceeding) is also invalid (Art. 271a para. 1 lit. d CO).  A rent reduction request is a normal legal procedure. An adjustment of the rent to the current market level. Rent reductions are an everyday part of Swiss tenancy and not a confrontational act."
+        "text": "The law protects you. A termination as a reaction to your rent reduction request is voidable under Art. 271a para. 1 lit. a of the Swiss Code of Obligations (CO) (so-called \"retaliatory termination\").  Additional protection: A termination within three years after the conclusion of a conciliation or court proceeding in which you were fully or partly successful can also be challenged (Art. 271a para. 1 lit. e CO). A termination \"at an inopportune time\" (during or shortly after an ongoing proceeding) is also invalid (Art. 271a para. 1 lit. d CO).  A rent reduction request is a normal legal procedure. An adjustment of the rent to the current market level. Rent reductions are an everyday part of Swiss tenancy and not a confrontational act."
       }
     },
     {
@@ -531,9 +531,9 @@ Yes. Until your landlord accepts the reduction or the conciliation authority dec
 
 <h3 id="can-my-landlord-terminate-my-lease-because-i-submitted-a-rent-reduction-request">Can my landlord terminate my lease because I submitted a rent reduction request?</h3>
 
-No, you are legally protected. A termination as a reaction to your rent reduction request is voidable under <strong>Art. 271a para. 1 lit. a of the Swiss Code of Obligations (CO)</strong> (so-called "retaliatory termination"). The burden of proof lies with the landlord: they must demonstrate that the termination is NOT motivated by your reduction request. In practice, landlords rarely succeed. The conciliation authority then declares such a termination invalid.
+The law protects you. A termination as a reaction to your rent reduction request is voidable under <strong>Art. 271a para. 1 lit. a of the Swiss Code of Obligations (CO)</strong> (so-called "retaliatory termination").
 
-<strong>Additional protection:</strong> For <strong>three years</strong> from the conclusion of a conciliation or court proceeding, your landlord cannot ordinarily terminate the lease (Art. 271a para. 1 lit. e CO). A termination "at an inopportune time" (during or shortly after an ongoing proceeding) is also invalid (Art. 271a para. 1 lit. d CO).
+<strong>Additional protection:</strong> A termination within <strong>three years</strong> after the conclusion of a conciliation or court proceeding in which you were fully or partly successful can also be challenged (Art. 271a para. 1 lit. e CO). A termination "at an inopportune time" (during or shortly after an ongoing proceeding) is also invalid (Art. 271a para. 1 lit. d CO).
 
 A rent reduction request is a normal legal procedure. An adjustment of the rent to the current market level. Rent reductions are an everyday part of Swiss tenancy and not a confrontational act.
 

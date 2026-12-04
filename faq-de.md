@@ -324,7 +324,7 @@ Hier findest du die Antworten zu allen Themen rund um die App: Anspruch berechne
       "name": "Kann mein Vermieter mich kündigen weil ich ein Senkungsbegehren stelle?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Nein, du bist gesetzlich geschützt. Eine Kündigung als Reaktion auf dein Senkungsbegehren ist nach Art. 271a Abs. 1 lit. a Obligationenrecht (OR) anfechtbar (sog. Rachekündigung). Die Beweislast liegt beim Vermieter: er muss zeigen können, dass die Kündigung NICHT wegen deines Senkungsbegehrens erfolgt. In der Praxis schaffen Vermieter*innen das fast nie. Die Schlichtungsbehörde erklärt eine solche Kündigung dann für ungültig.  Zusätzlicher Schutz: Während drei Jahren ab Abschluss eines Schlichtungs- oder Gerichtsverfahrens kann dein Vermieter dich nicht ordentlich kündigen (Art. 271a Abs. 1 lit. e OR). Auch eine Kündigung \"zur Unzeit\" (während laufendem Verfahren oder kurz danach) ist ungültig (Art. 271a Abs. 1 lit. d OR).  Senkungsbegehren sind ein gesetzlich vorgesehenes, normales Verfahren. Eine Anpassung des Mietzinses an das aktuelle Marktniveau. Mietzinsreduktionen sind ein alltäglicher Teil des Schweizer Mietverhältnisses und kein Konfrontations-Akt."
+        "text": "Das Gesetz schützt dich. Eine Kündigung als Reaktion auf dein Senkungsbegehren ist nach Art. 271a Abs. 1 lit. a Obligationenrecht (OR) anfechtbar (sog. Rachekündigung).  Zusätzlicher Schutz: Anfechtbar ist auch eine Kündigung in den drei Jahren nach Abschluss eines Schlichtungs- oder Gerichtsverfahrens, in dem du ganz oder teilweise recht bekommen hast (Art. 271a Abs. 1 lit. e OR). Auch eine Kündigung \"zur Unzeit\" (während laufendem Verfahren oder kurz danach) ist ungültig (Art. 271a Abs. 1 lit. d OR).  Senkungsbegehren sind ein gesetzlich vorgesehenes, normales Verfahren. Eine Anpassung des Mietzinses an das aktuelle Marktniveau. Mietzinsreduktionen sind ein alltäglicher Teil des Schweizer Mietverhältnisses und kein Konfrontations-Akt."
       }
     },
     {
@@ -531,9 +531,9 @@ Ja. Bis die Senkung von deiner Vermieter&ast;in akzeptiert oder von der Schlicht
 
 <h3 id="kann-mein-vermieter-mich-k-ndigen-weil-ich-ein-senkungsbegehren-stelle">Kann mein Vermieter mich kündigen weil ich ein Senkungsbegehren stelle?</h3>
 
-Nein, du bist gesetzlich geschützt. Eine Kündigung als Reaktion auf dein Senkungsbegehren ist nach <strong>Art. 271a Abs. 1 lit. a Obligationenrecht (OR)</strong> anfechtbar (sog. Rachekündigung). Die Beweislast liegt beim Vermieter: er muss zeigen können, dass die Kündigung NICHT wegen deines Senkungsbegehrens erfolgt. In der Praxis schaffen Vermieter&ast;innen das fast nie. Die Schlichtungsbehörde erklärt eine solche Kündigung dann für ungültig.
+Das Gesetz schützt dich. Eine Kündigung als Reaktion auf dein Senkungsbegehren ist nach <strong>Art. 271a Abs. 1 lit. a Obligationenrecht (OR)</strong> anfechtbar (sog. Rachekündigung).
 
-<strong>Zusätzlicher Schutz:</strong> Während <strong>drei Jahren</strong> ab Abschluss eines Schlichtungs- oder Gerichtsverfahrens kann dein Vermieter dich nicht ordentlich kündigen (Art. 271a Abs. 1 lit. e OR). Auch eine Kündigung "zur Unzeit" (während laufendem Verfahren oder kurz danach) ist ungültig (Art. 271a Abs. 1 lit. d OR).
+<strong>Zusätzlicher Schutz:</strong> Anfechtbar ist auch eine Kündigung in den <strong>drei Jahren</strong> nach Abschluss eines Schlichtungs- oder Gerichtsverfahrens, in dem du ganz oder teilweise recht bekommen hast (Art. 271a Abs. 1 lit. e OR). Auch eine Kündigung "zur Unzeit" (während laufendem Verfahren oder kurz danach) ist ungültig (Art. 271a Abs. 1 lit. d OR).
 
 Senkungsbegehren sind ein gesetzlich vorgesehenes, normales Verfahren. Eine Anpassung des Mietzinses an das aktuelle Marktniveau. Mietzinsreduktionen sind ein alltäglicher Teil des Schweizer Mietverhältnisses und kein Konfrontations-Akt.
 

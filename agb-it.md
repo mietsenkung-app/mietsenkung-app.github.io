@@ -15,7 +15,7 @@ permalink: /agb-it.html
 
 # Condizioni Generali d'Uso Ribassoaffitto
 
-- **Versione:** 2026-05-17
+- **Versione:** 2026-12-04
 - **In vigore dal:** lancio dell'app su Apple App Store / Google Play Store
 - **Si applica a:** app Ribassoaffitto iOS + Android (Bundle ID `com.mietsenkung.mietsenkung`)
 
@@ -54,7 +54,7 @@ Ribassoaffitto è uno strumento software che supporta gli inquilini in Svizzera 
 Prendi atto che il diritto svizzero della locazione ti tutela come inquilino/a dalle cosiddette disdette di rappresaglia:
 
 - **Art. 271a cpv. 1 lett. a CO:** una disdetta data perché fai valere un diritto derivante dal contratto di locazione (es. richiesta di riduzione) è impugnabile.
-- **Art. 271a cpv. 1 lett. e CO:** per tre anni dalla conclusione di una procedura di conciliazione o giudiziaria, il/la tuo/a locatore/locatrice non può disdire ordinariamente.
+- **Art. 271a cpv. 1 lett. e CO:** È impugnabile anche una disdetta nei tre anni successivi alla conclusione di una procedura di conciliazione o giudiziaria in cui hai ottenuto ragione, del tutto o in parte.
 - **Art. 273 CO:** disponi di 30 giorni dalla ricezione della disdetta per impugnarla presso l'autorità di conciliazione.
 
 Ribassoaffitto non risponde delle eventuali reazioni del/della tuo/a locatore/locatrice a una richiesta di riduzione creata tramite l'app. Sei ben tutelato/a giuridicamente; in caso di controversia sono competenti l'autorità di conciliazione e l'ASI (vedi punto 4).

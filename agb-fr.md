@@ -15,7 +15,7 @@ permalink: /agb-fr.html
 
 # Conditions Générales d'Utilisation Baisse-loyer
 
-- **Version :** 2026-05-17
+- **Version :** 2026-12-04
 - **En vigueur dès :** lancement de l'application sur l'Apple App Store / Google Play Store
 - **S'applique à :** application Baisse-loyer iOS + Android (Bundle ID `com.mietsenkung.mietsenkung`)
 
@@ -54,7 +54,7 @@ Baisse-loyer est un outil logiciel qui soutient les locataires en Suisse pour le
 Tu prends connaissance que le droit du bail suisse te protège en tant que locataire contre les congés dits de représailles :
 
 - **Art. 271a al. 1 let. a CO :** un congé donné parce que tu fais valoir un droit issu du bail (p. ex. demande de baisse) est annulable.
-- **Art. 271a al. 1 let. e CO :** pendant trois ans à compter de la fin d'une procédure de conciliation ou judiciaire, ton·ta bailleur·eresse ne peut pas te résilier de manière ordinaire.
+- **Art. 271a al. 1 let. e CO :** Est aussi annulable une résiliation dans les trois ans qui suivent la fin d'une procédure de conciliation ou judiciaire dans laquelle tu as obtenu gain de cause, entièrement ou en partie.
 - **Art. 273 CO :** tu disposes de 30 jours à compter de la réception d'un congé pour le contester auprès de l'autorité de conciliation.
 
 Baisse-loyer ne répond pas des réactions éventuelles de ta·ton bailleur·eresse à une demande de baisse créée via l'app. Tu es bien protégé·e juridiquement ; en cas de litige, l'autorité de conciliation + l'ASLOCA sont compétentes (cf. point 4).

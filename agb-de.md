@@ -15,7 +15,7 @@ permalink: /agb-de.html
 
 # Allgemeine Geschäftsbedingungen Mietsenkung
 
-- **Stand:** 2026-05-25
+- **Stand:** 2026-12-04
 - **In Kraft ab:** Launch der App im Apple App Store / Google Play Store
 - **Gilt für:** Mietsenkung iOS + Android App (Bundle ID `com.mietsenkung.mietsenkung`)
 
@@ -54,7 +54,7 @@ Mietsenkung ist ein Software-Werkzeug das Schweizer Mieter\*innen bei der Berech
 Du nimmst zur Kenntnis dass das Schweizer Mietrecht dich als Mieter\*in vor sogenannten Rachekündigungen schützt:
 
 - **Art. 271a Abs. 1 lit. a OR:** Eine Kündigung weil du ein Recht aus dem Mietverhältnis geltend machst (z.B. Senkungsbegehren) ist anfechtbar.
-- **Art. 271a Abs. 1 lit. e OR:** Während drei Jahren ab Abschluss eines Schlichtungs- oder Gerichtsverfahrens kann dein Vermieter dich nicht ordentlich kündigen.
+- **Art. 271a Abs. 1 lit. e OR:** Anfechtbar ist auch eine Kündigung in den drei Jahren nach Abschluss eines Schlichtungs- oder Gerichtsverfahrens, in dem du ganz oder teilweise recht bekommen hast.
 - **Art. 273 OR:** Du hast 30 Tage Frist ab Erhalt einer Kündigung um sie bei der Schlichtungsbehörde anzufechten.
 
 Mietsenkung haftet nicht für allfällige Reaktionen deiner Vermieter\*in auf ein über die App erstelltes Senkungsbegehren. Du bist juristisch gut geschützt; im Streitfall ist die Schlichtungsbehörde + MV zuständig (siehe Ziffer 4).

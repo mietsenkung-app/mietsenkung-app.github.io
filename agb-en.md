@@ -15,7 +15,7 @@ permalink: /agb-en.html
 
 # Terms of Use RentReducer
 
-- **Version:** 2026-05-17
+- **Version:** 2026-12-04
 - **Effective from:** launch of the app on the Apple App Store / Google Play Store
 - **Applies to:** RentReducer iOS + Android app (Bundle ID `com.mietsenkung.mietsenkung`)
 
@@ -54,7 +54,7 @@ RentReducer is a software tool that supports tenants in Switzerland in calculati
 You acknowledge that Swiss tenancy law protects you as a tenant against so-called retaliatory terminations:
 
 - **Art. 271a para. 1 lit. a CO:** a termination given because you assert a right arising from the tenancy (e.g., reduction request) is voidable.
-- **Art. 271a para. 1 lit. e CO:** for three years from the conclusion of a conciliation or court procedure, your landlord cannot terminate the lease in the ordinary way.
+- **Art. 271a para. 1 lit. e CO:** A termination within three years after the conclusion of a conciliation or court proceeding in which you were fully or partly successful can also be challenged.
 - **Art. 273 CO:** you have 30 days from receipt of a termination to challenge it before the conciliation authority.
 
 RentReducer is not liable for any reactions by your landlord to a reduction request created via the app. You are well protected legally; in case of dispute, the conciliation authority and tenants' association are responsible (see section 4).

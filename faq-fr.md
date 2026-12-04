@@ -324,7 +324,7 @@ Tu trouves ici les réponses à tous les sujets autour de l'app : calculer le dr
       "name": "Mon·ma bailleur·eresse peut-il·elle me résilier parce que je dépose une demande de baisse ?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Non, tu es protégé·e par la loi. Une résiliation en réaction à ta demande de baisse est annulable selon l'art. 271a al. 1 let. a Code des obligations (CO) (congé de représailles). La charge de la preuve incombe au bailleur : il·elle doit pouvoir démontrer que le congé n'est PAS motivé par ta demande de baisse. Dans la pratique, les bailleurs·esses y parviennent rarement. L'autorité de conciliation déclare alors le congé nul.  Protection supplémentaire : Pendant trois ans à compter de la fin d'une procédure de conciliation ou judiciaire, ton·ta bailleur·eresse ne peut pas te résilier de manière ordinaire (art. 271a al. 1 let. e CO). Une résiliation \"en temps inopportun\" (pendant une procédure en cours ou peu après) est également nulle (art. 271a al. 1 let. d CO).  La demande de baisse est une procédure légale ordinaire. Une adaptation du loyer au niveau actuel du marché. Les baisses de loyer font partie du quotidien des baux suisses, et non pas d'un acte de confrontation."
+        "text": "La loi te protège. Une résiliation en réaction à ta demande de baisse est annulable selon l'art. 271a al. 1 let. a Code des obligations (CO) (congé de représailles).  Protection supplémentaire : Est aussi annulable une résiliation dans les trois ans qui suivent la fin d'une procédure de conciliation ou judiciaire dans laquelle tu as obtenu gain de cause, entièrement ou en partie (art. 271a al. 1 let. e CO). Une résiliation \"en temps inopportun\" (pendant une procédure en cours ou peu après) est également nulle (art. 271a al. 1 let. d CO).  La demande de baisse est une procédure légale ordinaire. Une adaptation du loyer au niveau actuel du marché. Les baisses de loyer font partie du quotidien des baux suisses, et non pas d'un acte de confrontation."
       }
     },
     {
@@ -531,9 +531,9 @@ Oui. Jusqu'à ce que ta·ton bailleur·eresse accepte la baisse ou que l'autorit
 
 <h3 id="mon-ma-bailleur-eresse-peut-il-elle-me-r-silier-parce-que-je-d-pose-une-demande-">Mon·ma bailleur·eresse peut-il·elle me résilier parce que je dépose une demande de baisse ?</h3>
 
-Non, tu es protégé·e par la loi. Une résiliation en réaction à ta demande de baisse est annulable selon <strong>l'art. 271a al. 1 let. a Code des obligations (CO)</strong> (congé de représailles). La charge de la preuve incombe au bailleur : il·elle doit pouvoir démontrer que le congé n'est PAS motivé par ta demande de baisse. Dans la pratique, les bailleurs·esses y parviennent rarement. L'autorité de conciliation déclare alors le congé nul.
+La loi te protège. Une résiliation en réaction à ta demande de baisse est annulable selon <strong>l'art. 271a al. 1 let. a Code des obligations (CO)</strong> (congé de représailles).
 
-<strong>Protection supplémentaire :</strong> Pendant <strong>trois ans</strong> à compter de la fin d'une procédure de conciliation ou judiciaire, ton·ta bailleur·eresse ne peut pas te résilier de manière ordinaire (art. 271a al. 1 let. e CO). Une résiliation "en temps inopportun" (pendant une procédure en cours ou peu après) est également nulle (art. 271a al. 1 let. d CO).
+<strong>Protection supplémentaire :</strong> Est aussi annulable une résiliation dans les <strong>trois ans</strong> qui suivent la fin d'une procédure de conciliation ou judiciaire dans laquelle tu as obtenu gain de cause, entièrement ou en partie (art. 271a al. 1 let. e CO). Une résiliation "en temps inopportun" (pendant une procédure en cours ou peu après) est également nulle (art. 271a al. 1 let. d CO).
 
 La demande de baisse est une procédure légale ordinaire. Une adaptation du loyer au niveau actuel du marché. Les baisses de loyer font partie du quotidien des baux suisses, et non pas d'un acte de confrontation.
 

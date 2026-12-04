@@ -324,7 +324,7 @@ Qui trovi le risposte a tutti i temi attorno all'app: calcolare il diritto, invi
       "name": "Il mio locatore può disdire il contratto perché presento una richiesta di riduzione?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No, sei tutelato/a per legge. Una disdetta come reazione alla tua richiesta di riduzione è impugnabile secondo l'art. 271a cpv. 1 lett. a Codice delle obbligazioni (CO) (cosiddetta \"disdetta di rappresaglia\"). L'onere della prova spetta al locatore: deve poter dimostrare che la disdetta NON è motivata dalla tua richiesta di riduzione. Nella pratica, i locatori riescono raramente. L'autorità di conciliazione dichiara quindi nulla tale disdetta.  Protezione aggiuntiva: Per tre anni dalla conclusione di una procedura di conciliazione o giudiziaria, il tuo locatore non può disdire ordinariamente (art. 271a cpv. 1 lett. e CO). Anche una disdetta \"in tempo inopportuno\" (durante o subito dopo una procedura in corso) è nulla (art. 271a cpv. 1 lett. d CO).  La richiesta di riduzione è una procedura legale ordinaria. Un adeguamento della pigione al livello attuale di mercato. Le riduzioni di pigione sono parte normale del rapporto di locazione svizzero, non un atto di confronto."
+        "text": "La legge ti tutela. Una disdetta come reazione alla tua richiesta di riduzione è impugnabile secondo l'art. 271a cpv. 1 lett. a Codice delle obbligazioni (CO) (cosiddetta \"disdetta di rappresaglia\").  Protezione aggiuntiva: È impugnabile anche una disdetta nei tre anni successivi alla conclusione di una procedura di conciliazione o giudiziaria in cui hai ottenuto ragione, del tutto o in parte (art. 271a cpv. 1 lett. e CO). Anche una disdetta \"in tempo inopportuno\" (durante o subito dopo una procedura in corso) è nulla (art. 271a cpv. 1 lett. d CO).  La richiesta di riduzione è una procedura legale ordinaria. Un adeguamento della pigione al livello attuale di mercato. Le riduzioni di pigione sono parte normale del rapporto di locazione svizzero, non un atto di confronto."
       }
     },
     {
@@ -531,9 +531,9 @@ Sì. Fino a quando locatore/locatrice non accetta la riduzione o l'autorità di 
 
 <h3 id="il-mio-locatore-pu-disdire-il-contratto-perch-presento-una-richiesta-di-riduzion">Il mio locatore può disdire il contratto perché presento una richiesta di riduzione?</h3>
 
-No, sei tutelato/a per legge. Una disdetta come reazione alla tua richiesta di riduzione è impugnabile secondo <strong>l'art. 271a cpv. 1 lett. a Codice delle obbligazioni (CO)</strong> (cosiddetta "disdetta di rappresaglia"). L'onere della prova spetta al locatore: deve poter dimostrare che la disdetta NON è motivata dalla tua richiesta di riduzione. Nella pratica, i locatori riescono raramente. L'autorità di conciliazione dichiara quindi nulla tale disdetta.
+La legge ti tutela. Una disdetta come reazione alla tua richiesta di riduzione è impugnabile secondo <strong>l'art. 271a cpv. 1 lett. a Codice delle obbligazioni (CO)</strong> (cosiddetta "disdetta di rappresaglia").
 
-<strong>Protezione aggiuntiva:</strong> Per <strong>tre anni</strong> dalla conclusione di una procedura di conciliazione o giudiziaria, il tuo locatore non può disdire ordinariamente (art. 271a cpv. 1 lett. e CO). Anche una disdetta "in tempo inopportuno" (durante o subito dopo una procedura in corso) è nulla (art. 271a cpv. 1 lett. d CO).
+<strong>Protezione aggiuntiva:</strong> È impugnabile anche una disdetta nei <strong>tre anni</strong> successivi alla conclusione di una procedura di conciliazione o giudiziaria in cui hai ottenuto ragione, del tutto o in parte (art. 271a cpv. 1 lett. e CO). Anche una disdetta "in tempo inopportuno" (durante o subito dopo una procedura in corso) è nulla (art. 271a cpv. 1 lett. d CO).
 
 La richiesta di riduzione è una procedura legale ordinaria. Un adeguamento della pigione al livello attuale di mercato. Le riduzioni di pigione sono parte normale del rapporto di locazione svizzero, non un atto di confronto.
 
