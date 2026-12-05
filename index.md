@@ -1,6 +1,6 @@
 ---
 layout: default
-title: "Mietsenkung. Hol dir zurück was dir zusteht."
+title: "Mietzinssenkung berechnen und Senkungsbegehren senden. Mietsenkung"
 description: Schweizer App für Mieter*innen. In 2 Minuten prüft sie, ob dir eine Mietzinssenkung deiner Wohnung zusteht, und versendet das Senkungsbegehren mit einem Tap per A-Post. Ab CHF 9.90.
 lang: de-CH
 lang_short: de
@@ -67,6 +67,8 @@ permalink: /
       </div>
 
       <p class="hero__pricing"><span class="hero__pricing-bit"><strong>Anspruch prüfen + Zins-Alarm gratis</strong></span><span class="dot" aria-hidden="true">·</span><span class="hero__pricing-bit">Brief ab <strong>CHF&nbsp;9.90</strong></span><span class="dot" aria-hidden="true">·</span><span class="hero__pricing-bit">A-Post-Versand inklusive</span><span class="dot" aria-hidden="true">·</span><span class="hero__pricing-bit">Kein Abo</span></p>
+
+      <p class="hero__pricing"><span class="hero__pricing-bit">Lieber zuerst im Browser rechnen? <a href="{{ '/rechner.html' | relative_url }}"><strong>Zum Rechner</strong></a></span></p>
 
       <div class="qr-install" aria-label="QR-Codes zum Installieren der App">
         <p class="qr-install__hint">Am Laptop? Mit Smartphone scannen:</p>
