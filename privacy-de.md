@@ -15,7 +15,7 @@ permalink: /privacy-de.html
 
 # Datenschutzerklärung Mietsenkung
 
-- **Stand:** 2026-12-01
+- **Stand:** 2026-12-05
 - **In Kraft ab:** Launch der App im Apple App Store / Google Play Store
 - **Gilt für:** die App Mietsenkung, in den App-Stores auch gelistet als RentReducer (Englisch), Baisse-loyer (Französisch) und Ribassoaffitto (Italienisch), für iOS + Android (Bundle ID `com.mietsenkung.mietsenkung`)
 
@@ -86,7 +86,8 @@ Wir arbeiten mit wenigen, sorgfältig ausgewählten Auftragsverarbeitern zusamme
 - **Was übertragen wird:** FCM-Token und App-Check-Token. Bei Aufruf von Cloud Functions: anonyme API-Calls ohne Personenbezug. Briefdaten laufen via Function-Proxy nur im Versandfall durch (siehe 4.4).
 - **Rechtsgrundlage:** berechtigtes Interesse an Betrieb und Sicherheit der App (Art. 31 Abs. 2 nDSG). Für EWR-Nutzer\*innen zusätzlich Art. 6 Abs. 1 lit. f DSGVO.
 - **Serverstandort:** europe-west6 (Zürich) für Cloud Functions. FCM ist global durch Google betrieben.
-- **Aufbewahrung:** FCM-Token existiert, solange die App installiert ist. Cloud-Functions-Logs: 30 Tage rotierend.
+- **Aufbewahrung:** Das FCM-Token existiert, solange die App installiert ist. Verschickst du einen Brief, speichern wir für die Zustell-Benachrichtigung einen Eintrag mit der Brief-Kennung von Pingen, einer zufälligen Brief-ID, dem FCM-Token und der App-Sprache. Der Eintrag enthält weder Namen noch Adressen noch Briefinhalt und wird nach 90 Tagen automatisch gelöscht. Cloud-Functions-Logs: 30 Tage rotierend.
+- **Feedback aus der App:** Schickst du uns Feedback, speichern wir deinen Text, die gewählte Kategorie, App-Version, Betriebssystem, Sprache und, falls du sie angibst, deine E-Mail-Adresse. Der Eintrag liegt bei Firebase in der EU und wird nach 12 Monaten automatisch gelöscht. Eine Kopie geht per E-Mail an uns.
 - **Datenschutz des Anbieters:** [https://firebase.google.com/support/privacy](https://firebase.google.com/support/privacy)
 
 ### 4.2 RevenueCat (RevenueCat Inc., USA)

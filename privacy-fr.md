@@ -15,7 +15,7 @@ permalink: /privacy-fr.html
 
 # Politique de confidentialité. Baisse-loyer
 
-- **État:** 2026-12-01
+- **État:** 2026-12-05
 - **En vigueur depuis:** lancement de l'application sur l'Apple App Store / Google Play Store
 - **S'applique à:** l'application Baisse-loyer, également listée dans les app stores sous les noms Mietsenkung (allemand), RentReducer (anglais) et Ribassoaffitto (italien), pour iOS + Android (Bundle ID `com.mietsenkung.mietsenkung`)
 
@@ -86,7 +86,8 @@ Nous travaillons avec un nombre restreint de sous-traitants soigneusement sélec
 - **Ce qui est transmis:** jeton FCM et jeton App Check. Lors d'appels aux Cloud Functions: appels API anonymes sans référence personnelle. Les données de lettre transitent par le proxy de fonction uniquement lors d'un envoi (voir 4.4).
 - **Base légale:** intérêt légitime à exploiter et sécuriser l'application (art. 31 al. 2 nLPD). Pour les utilisateur·rice·s de l'EEE en complément art. 6 al. 1 let. f RGPD.
 - **Localisation des serveurs:** europe-west6 (Zurich) pour les Cloud Functions. FCM est exploité globalement par Google.
-- **Conservation:** le jeton FCM existe tant que l'application est installée. Logs des Cloud Functions: 30 jours par rotation.
+- **Conservation:** le jeton FCM existe tant que l'application est installée. Lorsque tu envoies une lettre, nous enregistrons pour la notification de distribution une entrée contenant l'identifiant de la lettre chez Pingen, un identifiant de lettre aléatoire, le jeton FCM et la langue de l'application. Cette entrée ne contient ni nom, ni adresse, ni contenu de la lettre et est supprimée automatiquement après 90 jours. Logs des Cloud Functions: 30 jours par rotation.
+- **Feedback depuis l'application:** lorsque tu nous envoies un feedback, nous enregistrons ton texte, la catégorie choisie, la version de l'application, le système d'exploitation, la langue et, si tu l'indiques, ton adresse e-mail. L'entrée est stockée chez Firebase dans l'UE et est supprimée automatiquement après 12 mois. Une copie nous est envoyée par e-mail.
 - **Politique du fournisseur:** [https://firebase.google.com/support/privacy](https://firebase.google.com/support/privacy)
 
 ### 4.2 RevenueCat (RevenueCat Inc., USA)

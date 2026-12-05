@@ -15,7 +15,7 @@ permalink: /privacy-it.html
 
 # Informativa sulla privacy. Ribassoaffitto
 
-- **Aggiornamento:** 2026-12-01
+- **Aggiornamento:** 2026-12-05
 - **In vigore dal:** lancio dell'app sull'Apple App Store / Google Play Store
 - **Si applica a:** l'app Ribassoaffitto, elencata negli app store anche come Mietsenkung (tedesco), RentReducer (inglese) e Baisse-loyer (francese), per iOS + Android (Bundle ID `com.mietsenkung.mietsenkung`)
 
@@ -86,7 +86,8 @@ Lavoriamo con un numero ridotto di responsabili del trattamento accuratamente se
 - **Cosa viene trasmesso:** token FCM e token App Check. Per le chiamate alle Cloud Functions: chiamate API anonime senza riferimento personale. I dati delle lettere passano dal proxy della funzione solo in caso di invio (vedi 4.4).
 - **Base giuridica:** interesse legittimo all'esercizio e alla sicurezza dell'app (art. 31 cpv. 2 nLPD). Per gli utenti dello SEE, in aggiunta art. 6 par. 1 lett. f GDPR.
 - **Sede dei server:** europe-west6 (Zurigo) per le Cloud Functions. FCM è gestito globalmente da Google.
-- **Conservazione:** il token FCM esiste finché l'app è installata. Log delle Cloud Functions: 30 giorni a rotazione.
+- **Conservazione:** il token FCM esiste finché l'app è installata. Quando invii una lettera, salviamo per la notifica di consegna una voce con l'identificativo della lettera presso Pingen, un ID lettera casuale, il token FCM e la lingua dell'app. La voce non contiene nomi, indirizzi né il contenuto della lettera e viene cancellata automaticamente dopo 90 giorni. Log delle Cloud Functions: 30 giorni a rotazione.
+- **Feedback dall'app:** quando ci invii un feedback, salviamo il tuo testo, la categoria scelta, la versione dell'app, il sistema operativo, la lingua e, se lo indichi, il tuo indirizzo e-mail. La voce è conservata presso Firebase nell'UE e viene cancellata automaticamente dopo 12 mesi. Una copia ci viene inviata per e-mail.
 - **Privacy del fornitore:** [https://firebase.google.com/support/privacy](https://firebase.google.com/support/privacy)
 
 ### 4.2 RevenueCat (RevenueCat Inc., USA)

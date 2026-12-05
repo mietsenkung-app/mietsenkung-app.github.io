@@ -15,7 +15,7 @@ permalink: /privacy-en.html
 
 # Privacy Policy RentReducer
 
-- **Date:** 2026-12-01
+- **Date:** 2026-12-05
 - **Effective from:** Launch of the app on the Apple App Store / Google Play Store
 - **Applies to:** the app RentReducer, also listed in the app stores as Mietsenkung (German), Baisse-loyer (French) and Ribassoaffitto (Italian), for iOS + Android (Bundle ID `com.mietsenkung.mietsenkung`)
 
@@ -86,7 +86,8 @@ We work with a small number of carefully selected data processors. Each is liste
 - **What is transferred:** FCM token and App Check token. When Cloud Functions are called: anonymous API calls with no personal identifier. Letter data only passes through the function proxy when you actively trigger a dispatch (see 4.4).
 - **Legal basis:** legitimate interest in operating and securing the app (Art. 31 para. 2 nDSG). For EEA users additionally Art. 6 para. 1 lit. f GDPR.
 - **Server location:** europe-west6 (Zurich) for Cloud Functions. FCM is operated globally by Google.
-- **Retention:** the FCM token exists as long as the app is installed. Cloud Functions logs: 30-day rotation.
+- **Retention:** the FCM token exists as long as the app is installed. When you send a letter, we store an entry for the delivery notification containing Pingen's letter identifier, a random letter ID, the FCM token and the app language. The entry contains no names, no addresses and no letter content, and is deleted automatically after 90 days. Cloud Functions logs: 30-day rotation.
+- **Feedback from the app:** when you send us feedback, we store your text, the chosen category, app version, operating system, language and, if you provide it, your email address. The entry is stored with Firebase in the EU and is deleted automatically after 12 months. A copy is sent to us by email.
 - **Provider privacy policy:** [https://firebase.google.com/support/privacy](https://firebase.google.com/support/privacy)
 
 ### 4.2 RevenueCat (RevenueCat Inc., USA)
