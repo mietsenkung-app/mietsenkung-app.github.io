@@ -17,6 +17,8 @@ permalink: /faq-de.html
 
 Hier findest du die Antworten zu allen Themen rund um die App: Anspruch berechnen, Brief versenden, Folgebriefe, Schlichtungsverfahren, Datenschutz, Kosten, Kündigungsschutz nach Art. 271a OR und mehr.
 
+Nach Thema: <a href="/senkungsbegehren-vorlage.html">Senkungsbegehren: Vorlage und Versand</a> · <a href="/mietzinssenkung-ab-wann.html">Ab wann gilt die Mietzinssenkung?</a> · <a href="/vermieter-lehnt-mietzinssenkung-ab.html">Vermieter lehnt ab</a> · <a href="/indexmiete-staffelmiete-mietzinssenkung.html">Indexmiete und Staffelmiete</a>
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",

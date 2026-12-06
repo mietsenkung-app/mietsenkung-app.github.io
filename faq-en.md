@@ -17,6 +17,8 @@ permalink: /faq-en.html
 
 Here you find answers to all topics around the app: claim calculation, sending the letter, follow-up letters, conciliation procedure, data protection, pricing, tenant protection under Art. 271a CO, and more.
 
+New to Switzerland? Start with <a href="/en/rent-reduction-switzerland.html">Rent reduction in Switzerland: a guide for expats</a>.
+
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
