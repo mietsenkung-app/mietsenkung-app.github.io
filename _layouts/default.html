@@ -7,6 +7,18 @@
   The navigation labels and footer chrome come from _data/i18n.yml.
 {%- endcomment -%}
 {%- assign lang_short = page.lang_short | default: 'de' -%}
+{%- comment -%}
+  Herkunftsmessung (06.12.2026): jeder Store-Knopf im Seiteninhalt bekommt eine
+  Kampagne aus der Seiten-URL, z.B. web_ (Startseite), web_fr_, web_rechner.
+  Google liest utm_source/utm_campaign (Bucket-Bericht traffic_source), Apple
+  liest ct (App Analytics, Kampagnen). Die Links bleiben in den Seiten schlicht;
+  ersetzt wird nur hier. JSON-LD und Smart-Banner bleiben ohne Kennung.
+{%- endcomment -%}
+{%- assign ms_campaign = page.url | remove: '.html' | replace: '/', '_' | prepend: 'web' | slice: 0, 40 -%}
+{%- assign ms_play_from = 'details?id=com.mietsenkung.mietsenkung"' -%}
+{%- capture ms_play_to -%}details?id=com.mietsenkung.mietsenkung&amp;referrer=utm_source%3Dwebsite%26utm_campaign%3D{{ ms_campaign }}"{%- endcapture -%}
+{%- assign ms_apple_from = 'id6765495437"' -%}
+{%- capture ms_apple_to -%}id6765495437?ct={{ ms_campaign }}&amp;mt=8"{%- endcapture -%}
 {%- assign t = site.data.i18n[lang_short] -%}
 {%- assign home = site.data.i18n.urls[lang_short] | default: '/' -%}
 {%- comment -%}
@@ -194,7 +206,7 @@
   </header>
 
   <main id="main">
-    {{ content }}
+    {{ content | replace: ms_play_from, ms_play_to | replace: ms_apple_from, ms_apple_to }}
   </main>
 
   {%- comment -%}
