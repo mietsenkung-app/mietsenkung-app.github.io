@@ -26,7 +26,7 @@
     },
     lik: {
       basis: "2020-12",
-      dataAsOf: "2026-11-28",
+      dataAsOf: "2026-12-27",
       source: "https://lik-app.bfs.admin.ch/de/lik/reihen",
       series: [
         {"validFrom":"2010-01-01","value":101.3},
@@ -231,6 +231,7 @@
         {"validFrom":"2026-08-01","value":108.6},
         {"validFrom":"2026-09-01","value":108.5},
         {"validFrom":"2026-10-01","value":108.7},
+        {"validFrom":"2026-11-01","value":108.4},
       ],
     },
   };
